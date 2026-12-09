@@ -28,6 +28,8 @@ TEXT = (
 
 
 def main():
+    # Gate: the sealed scorer accepts 1-1000 UTF-8 chars, not only whitespace.
+    assert 1 <= len(TEXT) <= 1000 and TEXT.strip(), "entry.txt gate"
     out_dir = os.environ.get("MILO_OUTPUT_DIR", "/output")
     os.makedirs(out_dir, exist_ok=True)
     path = os.path.join(out_dir, "entry.txt")
